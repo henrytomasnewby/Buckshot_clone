@@ -1,5 +1,5 @@
-import random
-
+from random import shuffle, choice, randint
+from pathlib import Path
 
 def search(list, item):
     """
@@ -90,7 +90,7 @@ class Player:
             max_items = 6
             for _ in range(number_items):
                 if len(self.inventory) < max_items:
-                    self.inventory.append(random.choice(["Saw","Beer","Mirror","Adreniline","Cigarettes","Inverter","Cellphone"]))# 
+                    self.inventory.append(choice(["Saw","Beer","Mirror","Adreniline","Cigarettes","Inverter","Cellphone"]))# 
                 else:
                     print("You cannot carry more items.")
                     break
@@ -116,12 +116,12 @@ class gun():
             used for loading a mag with a random selection of blank and live shells
             as spesified in the settings
         """
-        shell_count = random.randint(self.reload_amount[0],self.reload_amount[1])
+        shell_count = randint(self.reload_amount[0],self.reload_amount[1])
 
-        self.ammo_list = [random.choice(["Blank", "Live"]) for _ in range(shell_count)]
+        self.ammo_list = [choice(["Blank", "Live"]) for _ in range(shell_count)]
         self.ammo_list.append("Live")
         self.ammo_list.append("Blank")
-        random.shuffle(self.ammo_list)
+        shuffle(self.ammo_list)
         self.live_count = 0
         self.blank_count = 0
         for shell in self.ammo_list:
@@ -219,7 +219,7 @@ class Game:
         self.gun = gun(self)
         player_count = int(input("Enter number of players: "))
         self.players = [Player(input("Enter name: "), 3, [], self) for _ in range(player_count)]
-        self.text_files = {player.name: f"/{player.name}_Secret_file.txt" for player in self.players}
+        self.text_files = {player.name: f"{player.name}_Secret_file.txt" for player in self.players}
         self.settings_dict = {
             "health": [2,4],
             "items": [3,6],
@@ -300,7 +300,7 @@ R = means random number (e.g. random number of items between 1 and 5, random for
         print(f"{'Game Setup':^30}")
         self.gun.reload_amount = self.settings_dict["ammo_range"]
         for player in self.players:
-            player.health = self.settings_dict['health'] if isinstance(self.settings_dict['health'], int) else random.randint(*self.settings_dict['health'])
+            player.health = self.settings_dict['health'] if isinstance(self.settings_dict['health'], int) else randint(*self.settings_dict['health'])
             print(f"{player.name} has {player.health} health and the following items: {player.inventory}")
 
     def item_effects(self,item, player):
@@ -317,11 +317,11 @@ R = means random number (e.g. random number of items between 1 and 5, random for
             print(f"Gun now has {removed_bullet} shell popped.")
         elif item == "Cellphone":
             text_file_path = self.text_files[player.name]
-            file = open(text_file_path, "w")
+            file = open(Path.home() / "Downloads" / text_file_path, "w")
             file.write(f"\n ")
             ammo = player.game.gun.ammo_list
             for _ in range(2):
-                bullet_count = random.randint(0,len(ammo)-1)
+                bullet_count = randint(0,len(ammo)-1)
                 bullet = ammo[bullet_count]
                 file.write(f"{(len(ammo))-bullet_count}: {bullet}\n")
 
@@ -335,7 +335,7 @@ R = means random number (e.g. random number of items between 1 and 5, random for
             
             
             text_file_path = self.text_files[player.name]
-            file = open(text_file_path, "w")
+            file = open(Path.home() / "Downloads" / text_file_path, "w")
             file.write(f"\n ")
             file.write(f"Next shot: {next_shot}\n")
             file.close()
@@ -376,7 +376,7 @@ R = means random number (e.g. random number of items between 1 and 5, random for
 
             # generating a random number of items for each player to receive
             
-            item_count = random.randint(self.settings_dict["items"][0],self.settings_dict["items"][1])
+            item_count = randint(self.settings_dict["items"][0],self.settings_dict["items"][1])
             
             for player in self.players:
 
